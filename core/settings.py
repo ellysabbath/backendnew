@@ -10,19 +10,20 @@ load_dotenv()
 
 # Quick-start development settings - unsuitable for production
 SECRET_KEY = "1212329wunweqwqswhgwsSBJHJHXSADSNDSNDSDSDNDSDADJSDJDJNECFNEJEFJEKFJKEWJWKLASU3747546E?/S'';SSQS"
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
     'https://iyumbumtaa.web.app',
+    'iyumbumtaa.pythonanywhere.com',
 ]
 
 # Application definition
 INSTALLED_APPS = [
     # CORS headers should be at the top
     'corsheaders',
-    
+
     # Django built-in apps
     'django.contrib.admin',
     'django.contrib.auth',
@@ -31,7 +32,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.contrib.sites',
-    
+
     # Third-party apps
     'allauth',
     'allauth.account',
@@ -40,7 +41,7 @@ INSTALLED_APPS = [
     'django_filters',
 
     'rest_framework_simplejwt',
-    
+
     # Local apps
     'users',
 ]
@@ -48,7 +49,9 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     # CORS middleware must be at the very top
     'corsheaders.middleware.CorsMiddleware',
-    
+    'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+
     # Django built-in middleware
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -57,7 +60,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    
+
     # Allauth middleware
     "allauth.account.middleware.AccountMiddleware",
 ]
@@ -159,6 +162,7 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "https://iyumbumtaa.web.app",
+    "iyumbumtaa.pythonanywhere.com",
 ]
 CORS_ALLOW_CREDENTIALS = True  # This was missing and is the root cause
 
@@ -167,6 +171,7 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "https://iyumbumtaa.web.app",
+    "iyumbumtaa.pythonanywhere.com",
 ]
 
 # CORS headers settings
@@ -199,6 +204,37 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = "mwananjelaelisha36@gmail.com"
 EMAIL_HOST_PASSWORD = "graismsuieafzzni"
 DEFAULT_FROM_EMAIL = "mwananjelaelisha36@gmail.com"
+
+
+
+# ==========================================
+# Static files settings
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # Directory where collectstatic will collect files
+STATICFILES_DIRS = [                    # Additional directories for static files
+    BASE_DIR / 'static',
+]
+
+# Optional: For production, you might want to use a different storage backend
+# STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.ManifestStaticFilesStorage'
+
+
+# Add to settings.py
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+
+
+
+
+
+
+# ======================================
 
 # Frontend URL
 # FRONTEND_URL = 'http://localhost:3000'
